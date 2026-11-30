@@ -1,5 +1,14 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+
+interface Transaction {
+  id: number;
+  description: string;
+  amount: number;
+  type: string;
+  category: string;
+  date: string;
+}
 
 export default function Home() {
   const [darkMode, setDarkMode] = useState(true);
@@ -12,23 +21,32 @@ export default function Home() {
   const [passInput, setPassInput] = useState("");
 
   // Finance State
-  const [transactions, setTransactions] = useState<any[]>([]);
+  const [transactions, setTransactions] = useState<Transaction[]>([]);
+  const hasHydratedRef = useRef(false);
   const [description, setDescription] = useState("");
   const [amount, setAmount] = useState("");
   const [type, setType] = useState("income");
   const [category, setCategory] = useState("Umum");
 
   useEffect(() => {
-    const savedUser = localStorage.getItem("financelite_user");
-    if (savedUser) setCurrentUser(savedUser);
+    queueMicrotask(() => {
+      const savedUser = localStorage.getItem("financelite_user");
+      if (savedUser) setCurrentUser(savedUser);
 
-    const savedTx = localStorage.getItem("financelite_transactions");
-    if (savedTx) {
-      try { setTransactions(JSON.parse(savedTx)); } catch (e) { console.error(e); }
-    }
+      const savedTx = localStorage.getItem("financelite_transactions");
+      if (savedTx) {
+        try {
+          setTransactions(JSON.parse(savedTx) as Transaction[]);
+        } catch (e) {
+          console.error(e);
+        }
+      }
+      hasHydratedRef.current = true;
+    });
   }, []);
 
   useEffect(() => {
+    if (!hasHydratedRef.current) return;
     localStorage.setItem("financelite_transactions", JSON.stringify(transactions));
   }, [transactions]);
 
