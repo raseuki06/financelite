@@ -226,7 +226,7 @@ export default function Home() {
   const addTransaction = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!currentUser) {
-      setTxError("Silakan login terlebih dahulu.");
+      setTxError("Silakan masuk terlebih dahulu.");
       return;
     }
 
@@ -402,253 +402,450 @@ export default function Home() {
     return result;
   }, [transactions]);
 
+  const cardSurface = darkMode
+    ? "bg-zinc-900/60 border-zinc-800/80 hover:border-zinc-700/80"
+    : "bg-white border-slate-200/80 hover:border-slate-300/90 shadow-xs";
+
+  const subSurface = darkMode
+    ? "bg-zinc-950/80 border-zinc-800/80"
+    : "bg-slate-50/80 border-slate-200/80";
+
+  const inputClass = `w-full px-3.5 py-2.5 rounded-xl border text-sm outline-none transition focus:ring-2 focus:ring-indigo-500/40 focus:border-indigo-500 ${
+    darkMode
+      ? "bg-zinc-950 border-zinc-800/80 text-zinc-100 placeholder:text-zinc-500"
+      : "bg-white border-slate-200/80 text-slate-900 placeholder:text-slate-400"
+  }`;
+
   return (
     <div
-      className={`min-h-screen font-sans transition-colors duration-300 ${
-        darkMode ? "bg-slate-950 text-slate-100" : "bg-white text-slate-900"
+      className={`min-h-screen flex flex-col font-sans antialiased transition-colors duration-300 ${
+        darkMode
+          ? "bg-zinc-950 text-zinc-100"
+          : "bg-slate-50/50 text-slate-900"
       }`}
     >
       {/* NAVBAR */}
-      <nav
-        className={`sticky top-0 z-50 backdrop-blur-md border-b px-6 py-4 flex justify-between items-center transition-colors duration-300 ${
+      <header
+        className={`sticky top-0 z-50 backdrop-blur-xl border-b transition-colors duration-300 ${
           darkMode
-            ? "bg-slate-950/90 border-slate-800"
-            : "bg-white/90 border-slate-200 shadow-sm"
+            ? "bg-zinc-950/80 border-zinc-800/80"
+            : "bg-white/80 border-slate-200/80"
         }`}
       >
-        <div className="flex items-center gap-4">
-          <div
-            className="flex items-center gap-2 cursor-pointer"
-            onClick={() => switchView("landing")}
-          >
-            <span className="text-xl">💳</span>
-            <span className="font-black tracking-wider text-lg">
-              Finance<span className="text-indigo-500">Lite</span>
-            </span>
+        <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => switchView("landing")}
+              className="flex items-center gap-2.5 group text-left"
+            >
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-sm">
+                <svg
+                  className="h-4 w-4"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+                  <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+                </svg>
+              </span>
+              <span className="font-semibold tracking-tight text-base">
+                Finance<span className="text-indigo-500">Lite</span>
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setDarkMode(!darkMode)}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition ${
+                darkMode
+                  ? "bg-zinc-900 border-zinc-800/80 text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100"
+                  : "bg-slate-100 border-slate-200/80 text-slate-600 hover:bg-slate-200/70 hover:text-slate-900"
+              }`}
+              title="Ubah tema tampilan"
+            >
+              {darkMode ? (
+                <>
+                  <svg
+                    className="h-3.5 w-3.5 text-amber-400"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <circle cx="12" cy="12" r="4" />
+                    <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                  </svg>
+                  <span>Terang</span>
+                </>
+              ) : (
+                <>
+                  <svg
+                    className="h-3.5 w-3.5 text-indigo-600"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                  </svg>
+                  <span>Gelap</span>
+                </>
+              )}
+            </button>
           </div>
 
-          <button
-            onClick={() => setDarkMode(!darkMode)}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition shadow-sm ${
-              darkMode
-                ? "bg-slate-900 border-slate-800 text-yellow-400 hover:bg-slate-800"
-                : "bg-slate-100 border-slate-200 text-slate-700 hover:bg-slate-200"
-            }`}
-            title="Ubah Tema Gelap/Terang"
-          >
-            <span>{darkMode ? "☀️ Terang" : "🌙 Gelap"}</span>
-          </button>
-        </div>
-
-        <div className="hidden md:flex items-center gap-8 text-sm font-medium">
-          <button
-            onClick={() => switchView("landing")}
-            className="hover:text-indigo-500 transition"
-          >
-            Beranda
-          </button>
-          <a href="#tentang" className="hover:text-indigo-500 transition">
-            Tentang Proyek
-          </a>
-          <a href="#fitur" className="hover:text-indigo-500 transition">
-            Fitur
-          </a>
-          <a href="#tim" className="hover:text-indigo-500 transition">
-            Tim
-          </a>
-        </div>
-
-        <div className="flex items-center gap-2.5">
-          <Link
-            href="/logs"
-            className={`text-xs font-semibold px-3 py-2 rounded-xl border transition ${
-              darkMode
-                ? "border-slate-800 bg-slate-900 text-slate-300 hover:bg-slate-800"
-                : "border-slate-200 bg-slate-100 text-slate-700 hover:bg-slate-200"
+          <div
+            className={`hidden md:flex items-center gap-7 text-sm font-medium ${
+              darkMode ? "text-zinc-400" : "text-slate-600"
             }`}
           >
-            System Logs
-          </Link>
+            <button
+              type="button"
+              onClick={() => switchView("landing")}
+              className={`transition ${
+                darkMode ? "hover:text-zinc-100" : "hover:text-slate-900"
+              }`}
+            >
+              Beranda
+            </button>
+            <a
+              href="#fitur"
+              className={`transition ${
+                darkMode ? "hover:text-zinc-100" : "hover:text-slate-900"
+              }`}
+            >
+              Fitur
+            </a>
+            <a
+              href="#arsitektur"
+              className={`transition ${
+                darkMode ? "hover:text-zinc-100" : "hover:text-slate-900"
+              }`}
+            >
+              Arsitektur
+            </a>
+          </div>
 
-          {currentUser ? (
-            <div className="flex items-center gap-2.5">
-              <button
-                onClick={() => switchView("app")}
-                className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-md transition"
-              >
-                Dashboard
-              </button>
-              <button
-                onClick={handleLogout}
-                className={`text-xs border px-3 py-2 rounded-xl font-semibold transition ${
-                  darkMode
-                    ? "border-slate-800 hover:bg-slate-900 text-slate-400"
-                    : "border-slate-200 hover:bg-slate-100 text-slate-600"
-                }`}
-              >
-                Keluar
-              </button>
-            </div>
-          ) : (
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => switchView("login")}
-                className={`text-xs font-bold px-4 py-2 rounded-xl transition ${
-                  darkMode
-                    ? "text-slate-300 hover:bg-slate-900"
-                    : "text-slate-700 hover:bg-slate-100"
-                }`}
-              >
-                Masuk
-              </button>
-              <button
-                onClick={() => switchView("register")}
-                className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold px-4 py-2 rounded-xl shadow-md transition"
-              >
-                Daftar
-              </button>
-            </div>
-          )}
-        </div>
-      </nav>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/logs"
+              className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg border transition ${
+                darkMode
+                  ? "border-zinc-800/80 bg-zinc-900/70 text-zinc-300 hover:bg-zinc-800 hover:text-zinc-100"
+                  : "border-slate-200/80 bg-white text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              }`}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              System Logs
+            </Link>
+
+            {currentUser ? (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => switchView("app")}
+                  className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium px-3.5 py-1.5 rounded-lg shadow-xs transition"
+                >
+                  Dashboard
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className={`text-xs border px-3 py-1.5 rounded-lg font-medium transition ${
+                    darkMode
+                      ? "border-zinc-800/80 hover:bg-zinc-900 text-zinc-400 hover:text-zinc-200"
+                      : "border-slate-200/80 hover:bg-slate-100 text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Keluar
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => switchView("login")}
+                  className={`text-xs font-medium px-3 py-1.5 rounded-lg transition ${
+                    darkMode
+                      ? "text-zinc-300 hover:bg-zinc-900 hover:text-white"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+                  }`}
+                >
+                  Masuk
+                </button>
+                <button
+                  type="button"
+                  onClick={() => switchView("register")}
+                  className="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium px-3.5 py-1.5 rounded-lg shadow-xs transition"
+                >
+                  Daftar
+                </button>
+              </div>
+            )}
+          </div>
+        </nav>
+      </header>
 
       {/* VIEW 1: LANDING PAGE */}
       {view === "landing" && (
-        <main className="overflow-hidden">
-          <section className="relative px-6 pt-24 pb-32 max-w-5xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/20 text-indigo-500 text-xs font-semibold px-3.5 py-1.5 rounded-full mb-6">
-              ✨ UTS Praktik POPL — Universitas Syiah Kuala
-            </div>
-            <h1 className="text-4xl sm:text-6xl font-black tracking-tight mb-6 leading-tight">
-              Kelola Cashflow Keuangan Harian{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 to-cyan-500">
-                Lebih Cerdas &amp; Profesional
-              </span>
-            </h1>
-            <p
-              className={`text-lg max-w-2xl mx-auto mb-10 leading-relaxed ${
-                darkMode ? "text-slate-400" : "text-slate-600"
-              }`}
+        <main className="flex-1">
+          {/* Hero Section */}
+          <section className="relative overflow-hidden px-6 pt-24 pb-20 sm:pt-32 sm:pb-28">
+            <div
+              className={`pointer-events-none absolute inset-x-0 -top-40 -z-10 transform-gpu overflow-hidden blur-3xl`}
+              aria-hidden="true"
             >
-              Platform pencatatan keuangan modern berbasis web dengan arsitektur
-              reaktif, kontainerisasi Docker, serta dukungan mode gelap &amp;
-              terang instan.
-            </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4">
-              <button
-                onClick={() => switchView(currentUser ? "app" : "register")}
-                className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-8 py-4 rounded-xl shadow-xl shadow-indigo-600/30 transition text-base"
-              >
-                Mulai Sekarang Gratis →
-              </button>
-              <a
-                href="#tentang"
-                className={`font-bold px-8 py-4 rounded-xl border transition text-base ${
-                  darkMode
-                    ? "bg-slate-900 border-slate-800 text-slate-300 hover:bg-slate-800"
-                    : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm"
-                }`}
-              >
-                Pelajari Proyek
-              </a>
-            </div>
-          </section>
-
-          {/* SECTION TENTANG */}
-          <section
-            id="tentang"
-            className={`py-24 px-6 border-t ${
-              darkMode
-                ? "bg-slate-900/40 border-slate-800/80"
-                : "bg-slate-50 border-slate-200/60"
-            }`}
-          >
-            <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-              <div>
-                <span className="text-indigo-500 text-xs font-bold uppercase tracking-widest">
-                  Arsitektur &amp; Sistem
-                </span>
-                <h2 className="text-3xl font-black mt-2 mb-4">
-                  Fitur Lengkap Standar Industri
-                </h2>
-                <p
-                  className={`text-sm leading-relaxed mb-4 ${
-                    darkMode ? "text-slate-300" : "text-slate-600"
-                  }`}
-                >
-                  FinanceLite dirancang memenuhi seluruh rubrik penilaian UTS
-                  POPL, menerapkan pola interaksi reaktif, manajemen state yang
-                  bersih, dan siap di-deploy via Docker.
-                </p>
-              </div>
               <div
-                id="fitur"
-                className={`p-6 rounded-2xl border shadow-xl space-y-4 ${
+                className={`mx-auto h-72 w-[42rem] rounded-full opacity-20 ${
                   darkMode
-                    ? "bg-slate-900 border-slate-800"
-                    : "bg-white border-slate-200"
+                    ? "bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500"
+                    : "bg-gradient-to-r from-indigo-300 via-sky-300 to-violet-300"
+                }`}
+              />
+            </div>
+
+            <div className="max-w-4xl mx-auto text-center">
+              <div
+                className={`inline-flex items-center gap-2 rounded-full border px-3.5 py-1 text-xs font-medium mb-8 ${
+                  darkMode
+                    ? "border-zinc-800/80 bg-zinc-900/70 text-zinc-300"
+                    : "border-slate-200/80 bg-white text-slate-600 shadow-2xs"
                 }`}
               >
-                <div
-                  className={`p-4 rounded-xl border ${
+                <span className="h-1.5 w-1.5 rounded-full bg-indigo-500" />
+                Manajemen Cashflow &amp; Anggaran Modern
+              </div>
+
+              <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.1] mb-6">
+                Kendali penuh atas{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-500">
+                  arus kas harian Anda.
+                </span>
+              </h1>
+
+              <p
+                className={`text-base sm:text-lg max-w-2xl mx-auto mb-10 leading-relaxed ${
+                  darkMode ? "text-zinc-400" : "text-slate-600"
+                }`}
+              >
+                Catat pemasukan, atur batas anggaran bulanan, dan pantau
+                kesehatan finansial dalam satu ruang kerja yang cepat dan
+                terukur.
+              </p>
+
+              <div className="flex flex-col sm:flex-row justify-center items-center gap-3.5">
+                <button
+                  type="button"
+                  onClick={() => switchView(currentUser ? "app" : "register")}
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white font-medium px-6 py-3 rounded-xl shadow-sm transition text-sm"
+                >
+                  <span>
+                    {currentUser ? "Buka Dashboard" : "Mulai Sekarang"}
+                  </span>
+                  <svg
+                    className="h-4 w-4"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                  >
+                    <path d="M5 12h14m-7-7 7 7-7 7" />
+                  </svg>
+                </button>
+                <a
+                  href="#fitur"
+                  className={`w-full sm:w-auto inline-flex items-center justify-center font-medium px-6 py-3 rounded-xl border transition text-sm ${
                     darkMode
-                      ? "bg-slate-950 border-slate-800"
-                      : "bg-slate-50 border-slate-200"
+                      ? "bg-zinc-900/70 border-zinc-800/80 text-zinc-200 hover:bg-zinc-800/80"
+                      : "bg-white border-slate-200/80 text-slate-700 hover:bg-slate-50 shadow-2xs"
                   }`}
                 >
-                  <h4 className="font-bold text-sm">🌓 Dynamic Dark/Light Theme</h4>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Kenyamanan visual penuh dengan saklar tema instan.
-                  </p>
-                </div>
-                <div
-                  className={`p-4 rounded-xl border ${
-                    darkMode
-                      ? "bg-slate-950 border-slate-800"
-                      : "bg-slate-50 border-slate-200"
-                  }`}
-                >
-                  <h4 className="font-bold text-sm">🐳 Docker Containerized (-UTS)</h4>
-                  <p className="text-xs text-slate-500 mt-0.5">
-                    Dibungkus rapi dan siap dipublish ke Docker Hub.
-                  </p>
-                </div>
+                  Pelajari Fitur
+                </a>
               </div>
             </div>
           </section>
 
-          {/* SECTION TIM */}
+          {/* Bento Grid Section */}
           <section
-            id="tim"
-            className={`py-20 px-6 border-t text-center ${
-              darkMode
-                ? "bg-slate-900/30 border-slate-800"
-                : "bg-white border-slate-200"
+            id="fitur"
+            className={`py-20 px-6 border-t ${
+              darkMode ? "border-zinc-800/80" : "border-slate-200/80"
             }`}
           >
-            <h2 className="text-2xl font-bold mb-2">Tim Pengembang Kelompok 17</h2>
-            <p className="text-sm text-slate-500 mb-6">
-              Universitas Syiah Kuala — Fakultas MIPA
-            </p>
-            <div className="inline-flex flex-wrap justify-center gap-4">
-              <span
-                className={`px-4 py-2 rounded-xl text-xs font-semibold border ${
-                  darkMode
-                    ? "bg-slate-900 border-slate-800 text-indigo-400"
-                    : "bg-slate-100 border-slate-200 text-indigo-600"
-                }`}
-              >
-                Muhammad Raseuki (2408107010093)
-              </span>
-              <span
-                className={`px-4 py-2 rounded-xl text-xs font-semibold border ${
-                  darkMode
-                    ? "bg-slate-900 border-slate-800 text-indigo-400"
-                    : "bg-slate-100 border-slate-200 text-indigo-600"
-                }`}
-              >
-                M Abid Rahmatillah Z (2408107010090)
-              </span>
+            <div className="max-w-5xl mx-auto space-y-10">
+              <div className="max-w-2xl">
+                <p className="text-xs font-semibold uppercase tracking-widest text-indigo-500 mb-2">
+                  Dirancang untuk Kejelasan
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                  Semua alat penting untuk membaca pergerakan dana Anda.
+                </h2>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div
+                  className={`md:col-span-2 p-6 sm:p-8 rounded-2xl border transition duration-200 flex flex-col justify-between gap-6 ${cardSurface}`}
+                >
+                  <div className="space-y-2 max-w-lg">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-medium border ${
+                        darkMode
+                          ? "bg-indigo-500/10 border-indigo-500/20 text-indigo-400"
+                          : "bg-indigo-50 border-indigo-200/80 text-indigo-700"
+                      }`}
+                    >
+                      Arus Kas Real-Time
+                    </span>
+                    <h3 className="text-lg font-semibold tracking-tight">
+                      Ringkasan saldo &amp; histori transaksi yang langsung terbaca
+                    </h3>
+                    <p
+                      className={`text-sm leading-relaxed ${
+                        darkMode ? "text-zinc-400" : "text-slate-600"
+                      }`}
+                    >
+                      Setiap pemasukan dan pengeluaran tersimpan ke database
+                      PostgreSQL secara terstruktur, lengkap dengan filter akun
+                      serta pembaruan saldo bersih otomatis.
+                    </p>
+                  </div>
+
+                  <div
+                    className={`p-4 rounded-xl border grid grid-cols-3 gap-3 ${subSurface}`}
+                  >
+                    <div>
+                      <p className="text-[11px] text-slate-500">Saldo Bersih</p>
+                      <p className="text-sm font-semibold tabular-nums mt-0.5">
+                        Rp 8.450.000
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] text-emerald-500">Pemasukan</p>
+                      <p className="text-sm font-semibold tabular-nums text-emerald-500 mt-0.5">
+                        +Rp 12.000.000
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[11px] text-rose-500">Pengeluaran</p>
+                      <p className="text-sm font-semibold tabular-nums text-rose-500 mt-0.5">
+                        -Rp 3.550.000
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  className={`p-6 sm:p-8 rounded-2xl border transition duration-200 flex flex-col justify-between gap-6 ${cardSurface}`}
+                >
+                  <div className="space-y-2">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-medium border ${
+                        darkMode
+                          ? "bg-amber-500/10 border-amber-500/20 text-amber-400"
+                          : "bg-amber-50 border-amber-200/80 text-amber-700"
+                      }`}
+                    >
+                      Target Budget
+                    </span>
+                    <h3 className="text-lg font-semibold tracking-tight">
+                      Peringatan batas anggaran otomatis
+                    </h3>
+                    <p
+                      className={`text-sm leading-relaxed ${
+                        darkMode ? "text-zinc-400" : "text-slate-600"
+                      }`}
+                    >
+                      Atur limit pengeluaran per kategori dan pantau progress
+                      bar dengan sinyal peringatan saat menyentuh 80% atau 100%.
+                    </p>
+                  </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-xs">
+                      <span className="font-medium">Makanan</span>
+                      <span className="text-amber-500 font-medium tabular-nums">
+                        84%
+                      </span>
+                    </div>
+                    <div
+                      className={`h-2 rounded-full overflow-hidden ${
+                        darkMode ? "bg-zinc-800" : "bg-slate-200"
+                      }`}
+                    >
+                      <div className="h-full w-[84%] rounded-full bg-amber-500" />
+                    </div>
+                  </div>
+                </div>
+
+                <div
+                  id="arsitektur"
+                  className={`p-6 sm:p-8 rounded-2xl border transition duration-200 space-y-2 ${cardSurface}`}
+                >
+                  <span
+                    className={`inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-medium border ${
+                      darkMode
+                        ? "bg-emerald-500/10 border-emerald-500/20 text-emerald-400"
+                        : "bg-emerald-50 border-emerald-200/80 text-emerald-700"
+                    }`}
+                  >
+                    Ekspor Laporan
+                  </span>
+                  <h3 className="text-lg font-semibold tracking-tight">
+                    Unduh CSV dalam satu klik
+                  </h3>
+                  <p
+                    className={`text-sm leading-relaxed ${
+                      darkMode ? "text-zinc-400" : "text-slate-600"
+                    }`}
+                  >
+                    Ekspor seluruh daftar transaksi aktif ke file .csv yang
+                    rapi dan siap dibuka di Excel maupun Google Sheets.
+                  </p>
+                </div>
+
+                <div
+                  className={`md:col-span-2 p-6 sm:p-8 rounded-2xl border transition duration-200 flex flex-col sm:flex-row sm:items-center justify-between gap-6 ${cardSurface}`}
+                >
+                  <div className="space-y-2 max-w-md">
+                    <span
+                      className={`inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-medium border ${
+                        darkMode
+                          ? "bg-zinc-800 border-zinc-700 text-zinc-300"
+                          : "bg-slate-100 border-slate-200 text-slate-700"
+                      }`}
+                    >
+                      Observabilitas Server
+                    </span>
+                    <h3 className="text-lg font-semibold tracking-tight">
+                      Structured logging &amp; pemantauan runtime
+                    </h3>
+                    <p
+                      className={`text-sm leading-relaxed ${
+                        darkMode ? "text-zinc-400" : "text-slate-600"
+                      }`}
+                    >
+                      Aktivitas autentikasi, validasi API, dan error database
+                      tercatat rapi dan dapat dipantau langsung melalui halaman
+                      System Logs.
+                    </p>
+                  </div>
+                  <Link
+                    href="/logs"
+                    className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border text-xs font-medium transition ${
+                      darkMode
+                        ? "border-zinc-800 bg-zinc-950 text-zinc-200 hover:bg-zinc-800"
+                        : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100"
+                    }`}
+                  >
+                    Buka System Logs →
+                  </Link>
+                </div>
+              </div>
             </div>
           </section>
         </main>
@@ -656,207 +853,225 @@ export default function Home() {
 
       {/* VIEW 2: LOGIN */}
       {view === "login" && (
-        <div className="max-w-md mx-auto py-20 px-4">
-          <div
-            className={`p-8 rounded-2xl border shadow-xl ${
-              darkMode
-                ? "bg-slate-900 border-slate-800"
-                : "bg-white border-slate-200"
-            }`}
-          >
-            <h2 className="text-2xl font-black mb-2 text-center">Masuk ke Akun</h2>
-            <p className="text-xs text-slate-500 text-center mb-6">
-              Kelola keuangan Anda dengan aman.
-            </p>
+        <main className="flex-1 flex items-center justify-center px-4 py-16">
+          <div className={`w-full max-w-md p-8 rounded-2xl border ${cardSurface}`}>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold tracking-tight">
+                Masuk ke FinanceLite
+              </h2>
+              <p
+                className={`text-sm mt-1 ${
+                  darkMode ? "text-zinc-400" : "text-slate-600"
+                }`}
+              >
+                Lanjutkan pencatatan arus kas dan anggaran Anda.
+              </p>
+            </div>
+
             {authError && (
-              <div className="mb-4 p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-400 text-xs">
+              <div className="mb-5 p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400 text-xs leading-relaxed">
                 {authError}
               </div>
             )}
+
             <form onSubmit={handleLogin} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold mb-1">Email</label>
+                <label className="block text-xs font-medium mb-1.5">
+                  Alamat Email
+                </label>
                 <input
                   type="email"
                   placeholder="nama@email.com"
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
-                  className={`w-full p-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-                    darkMode
-                      ? "bg-slate-950 border-slate-800 text-white"
-                      : "bg-slate-50 border-slate-200 text-black"
-                  }`}
+                  className={inputClass}
                   required
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1">
+                <label className="block text-xs font-medium mb-1.5">
                   Password
                 </label>
                 <input
                   type="password"
-                  placeholder="••••••••"
+                  placeholder="Masukkan password"
                   value={passInput}
                   onChange={(e) => setPassInput(e.target.value)}
-                  className={`w-full p-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-                    darkMode
-                      ? "bg-slate-950 border-slate-800 text-white"
-                      : "bg-slate-50 border-slate-200 text-black"
-                  }`}
+                  className={inputClass}
                   required
                 />
               </div>
               <button
                 type="submit"
                 disabled={authLoading}
-                className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold p-3 rounded-xl shadow-lg transition text-sm"
+                className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-medium py-2.5 rounded-xl shadow-xs transition text-sm"
               >
                 {authLoading ? "Memproses..." : "Masuk"}
               </button>
             </form>
-            <p className="text-xs text-center mt-6 text-slate-500">
-              Belum punya akun?{" "}
+
+            <p
+              className={`text-xs text-center mt-6 ${
+                darkMode ? "text-zinc-400" : "text-slate-600"
+              }`}
+            >
+              Belum memiliki akun?{" "}
               <button
+                type="button"
                 onClick={() => switchView("register")}
-                className="text-indigo-500 font-bold hover:underline"
+                className="text-indigo-500 font-medium hover:underline"
               >
-                Daftar
+                Daftar akun baru
               </button>
             </p>
           </div>
-        </div>
+        </main>
       )}
 
       {/* VIEW 3: REGISTER */}
       {view === "register" && (
-        <div className="max-w-md mx-auto py-20 px-4">
-          <div
-            className={`p-8 rounded-2xl border shadow-xl ${
-              darkMode
-                ? "bg-slate-900 border-slate-800"
-                : "bg-white border-slate-200"
-            }`}
-          >
-            <h2 className="text-2xl font-black mb-2 text-center">
-              Daftar Akun Baru
-            </h2>
-            <p className="text-xs text-slate-500 text-center mb-6">
-              Mulai pencatatan finansial bersama FinanceLite.
-            </p>
+        <main className="flex-1 flex items-center justify-center px-4 py-16">
+          <div className={`w-full max-w-md p-8 rounded-2xl border ${cardSurface}`}>
+            <div className="mb-6">
+              <h2 className="text-2xl font-bold tracking-tight">
+                Buat Akun Baru
+              </h2>
+              <p
+                className={`text-sm mt-1 ${
+                  darkMode ? "text-zinc-400" : "text-slate-600"
+                }`}
+              >
+                Siapkan ruang kerja finansial pribadi Anda dalam hitungan detik.
+              </p>
+            </div>
+
             {authError && (
-              <div className="mb-4 p-3 rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-400 text-xs">
+              <div className="mb-5 p-3.5 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400 text-xs leading-relaxed">
                 {authError}
               </div>
             )}
+
             <form onSubmit={handleRegister} className="space-y-4">
               <div>
-                <label className="block text-xs font-semibold mb-1">
+                <label className="block text-xs font-medium mb-1.5">
                   Nama Lengkap
                 </label>
                 <input
                   type="text"
-                  placeholder="Muhammad Raseuki"
+                  placeholder="Nama lengkap Anda"
                   value={nameInput}
                   onChange={(e) => setNameInput(e.target.value)}
-                  className={`w-full p-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-                    darkMode
-                      ? "bg-slate-950 border-slate-800 text-white"
-                      : "bg-slate-50 border-slate-200 text-black"
-                  }`}
+                  className={inputClass}
                   required
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1">Email</label>
+                <label className="block text-xs font-medium mb-1.5">
+                  Alamat Email
+                </label>
                 <input
                   type="email"
                   placeholder="nama@email.com"
                   value={emailInput}
                   onChange={(e) => setEmailInput(e.target.value)}
-                  className={`w-full p-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-                    darkMode
-                      ? "bg-slate-950 border-slate-800 text-white"
-                      : "bg-slate-50 border-slate-200 text-black"
-                  }`}
+                  className={inputClass}
                   required
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold mb-1">
-                  Password (min. 6 karakter)
+                <label className="block text-xs font-medium mb-1.5">
+                  Password (minimal 6 karakter)
                 </label>
                 <input
                   type="password"
-                  placeholder="••••••••"
+                  placeholder="Minimal 6 karakter"
                   minLength={6}
                   value={passInput}
                   onChange={(e) => setPassInput(e.target.value)}
-                  className={`w-full p-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-                    darkMode
-                      ? "bg-slate-950 border-slate-800 text-white"
-                      : "bg-slate-50 border-slate-200 text-black"
-                  }`}
+                  className={inputClass}
                   required
                 />
               </div>
               <button
                 type="submit"
                 disabled={authLoading}
-                className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold p-3 rounded-xl shadow-lg transition text-sm"
+                className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-medium py-2.5 rounded-xl shadow-xs transition text-sm"
               >
                 {authLoading ? "Mendaftarkan..." : "Daftar Sekarang"}
               </button>
             </form>
-            <p className="text-xs text-center mt-6 text-slate-500">
-              Sudah punya akun?{" "}
+
+            <p
+              className={`text-xs text-center mt-6 ${
+                darkMode ? "text-zinc-400" : "text-slate-600"
+              }`}
+            >
+              Sudah terdaftar?{" "}
               <button
+                type="button"
                 onClick={() => switchView("login")}
-                className="text-indigo-500 font-bold hover:underline"
+                className="text-indigo-500 font-medium hover:underline"
               >
-                Masuk
+                Masuk ke akun
               </button>
             </p>
           </div>
-        </div>
+        </main>
       )}
 
       {/* VIEW 4: DASHBOARD APLIKASI KEUANGAN */}
       {view === "app" && (
-        <main className="max-w-4xl mx-auto py-10 px-4 sm:px-6 space-y-8">
+        <main className="flex-1 w-full max-w-6xl mx-auto py-8 px-6 space-y-6">
+          {/* Workspace Header */}
           <div
-            className={`p-6 rounded-2xl border flex flex-wrap justify-between items-center gap-4 ${
-              darkMode
-                ? "bg-slate-900 border-slate-800"
-                : "bg-white border-slate-200 shadow-sm"
-            }`}
+            className={`p-6 rounded-2xl border flex flex-wrap justify-between items-center gap-4 ${cardSurface}`}
           >
             <div>
-              <h1 className="text-2xl font-black">
-                Halo, {currentUser?.name || "Pengguna"} 👋
+              <p className="text-xs font-medium text-indigo-500 uppercase tracking-wider">
+                Ringkasan Ruang Kerja
+              </p>
+              <h1 className="text-2xl font-bold tracking-tight mt-0.5">
+                Halo, {currentUser?.name || "Pengguna"}
               </h1>
-              <p className="text-xs text-slate-500">
-                Dashboard Cashflow &amp; Manajemen Keuangan Pribadi
+              <p
+                className={`text-xs mt-0.5 ${
+                  darkMode ? "text-zinc-400" : "text-slate-500"
+                }`}
+              >
+                {currentUser?.email || "Pantau cashflow dan batas anggaran Anda"}
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={exportTransactionsToCsv}
                 disabled={transactions.length === 0}
-                className={`text-xs px-4 py-2 rounded-xl border font-semibold transition disabled:opacity-40 ${
+                className={`inline-flex items-center gap-1.5 text-xs px-3.5 py-2 rounded-xl border font-medium transition disabled:opacity-40 ${
                   darkMode
                     ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20"
-                    : "border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
+                    : "border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100"
                 }`}
               >
-                ⬇ Export CSV
+                <svg
+                  className="h-3.5 w-3.5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                Export CSV
               </button>
               <button
+                type="button"
                 onClick={() => switchView("landing")}
-                className={`text-xs px-4 py-2 rounded-xl border font-semibold transition ${
+                className={`text-xs px-3.5 py-2 rounded-xl border font-medium transition ${
                   darkMode
-                    ? "border-slate-800 hover:bg-slate-800"
-                    : "border-slate-200 hover:bg-slate-100"
+                    ? "border-zinc-800/80 bg-zinc-950 text-zinc-300 hover:bg-zinc-800"
+                    : "border-slate-200/80 bg-white text-slate-700 hover:bg-slate-100"
                 }`}
               >
                 ← Beranda
@@ -865,72 +1080,94 @@ export default function Home() {
           </div>
 
           {txError && (
-            <div className="p-4 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-400 text-xs font-medium">
+            <div className="p-4 rounded-2xl border border-rose-500/30 bg-rose-500/10 text-rose-400 text-xs font-medium">
               {txError}
             </div>
           )}
 
-          {/* Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Metric Cards */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <div
-              className={`p-6 rounded-2xl border ${
+              className={`relative overflow-hidden p-6 rounded-2xl border transition ${
                 darkMode
-                  ? "bg-indigo-950/20 border-indigo-500/30"
-                  : "bg-indigo-50 border-indigo-200 shadow-sm"
+                  ? "bg-gradient-to-br from-indigo-950/50 via-zinc-900/70 to-zinc-900/80 border-indigo-500/30"
+                  : "bg-gradient-to-br from-indigo-50/90 via-white to-white border-indigo-200/80 shadow-xs"
               }`}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-indigo-500">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-indigo-500">
                 Total Saldo Bersih
               </p>
-              <p className="text-3xl font-black mt-2">
+              <p className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums mt-2">
                 Rp {balance.toLocaleString("id-ID")}
               </p>
+              <p
+                className={`text-xs mt-1.5 ${
+                  darkMode ? "text-zinc-400" : "text-slate-500"
+                }`}
+              >
+                Selisih pemasukan dan pengeluaran
+              </p>
             </div>
+
             <div
-              className={`p-6 rounded-2xl border ${
+              className={`relative overflow-hidden p-6 rounded-2xl border transition ${
                 darkMode
-                  ? "bg-emerald-950/20 border-emerald-500/30"
-                  : "bg-emerald-50 border-emerald-200 shadow-sm"
+                  ? "bg-gradient-to-br from-emerald-950/40 via-zinc-900/70 to-zinc-900/80 border-emerald-500/30"
+                  : "bg-gradient-to-br from-emerald-50/80 via-white to-white border-emerald-200/80 shadow-xs"
               }`}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-emerald-500">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-emerald-500">
                 Total Pemasukan
               </p>
-              <p className="text-3xl font-black text-emerald-500 mt-2">
+              <p className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-emerald-500 mt-2">
                 + Rp {totalIncome.toLocaleString("id-ID")}
               </p>
+              <p
+                className={`text-xs mt-1.5 ${
+                  darkMode ? "text-zinc-400" : "text-slate-500"
+                }`}
+              >
+                Akumulasi dana masuk
+              </p>
             </div>
+
             <div
-              className={`p-6 rounded-2xl border ${
+              className={`relative overflow-hidden p-6 rounded-2xl border transition ${
                 darkMode
-                  ? "bg-rose-950/20 border-rose-500/30"
-                  : "bg-rose-50 border-rose-200 shadow-sm"
+                  ? "bg-gradient-to-br from-rose-950/40 via-zinc-900/70 to-zinc-900/80 border-rose-500/30"
+                  : "bg-gradient-to-br from-rose-50/80 via-white to-white border-rose-200/80 shadow-xs"
               }`}
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-rose-500">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-rose-500">
                 Total Pengeluaran
               </p>
-              <p className="text-3xl font-black text-rose-500 mt-2">
+              <p className="text-2xl sm:text-3xl font-bold tracking-tight tabular-nums text-rose-500 mt-2">
                 - Rp {totalExpense.toLocaleString("id-ID")}
+              </p>
+              <p
+                className={`text-xs mt-1.5 ${
+                  darkMode ? "text-zinc-400" : "text-slate-500"
+                }`}
+              >
+                Akumulasi beban tercatat
               </p>
             </div>
           </div>
 
           {/* Target Budget Bulanan per Kategori */}
-          <section
-            className={`p-6 rounded-2xl border ${
-              darkMode
-                ? "bg-slate-900 border-slate-800"
-                : "bg-white border-slate-200 shadow-sm"
-            }`}
-          >
+          <section className={`p-6 rounded-2xl border ${cardSurface}`}>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
               <div>
-                <h2 className="text-base font-bold">
-                  🎯 Target Budget Bulanan per Kategori
+                <h2 className="text-base font-semibold tracking-tight">
+                  Target Budget Bulanan per Kategori
                 </h2>
-                <p className="text-xs text-slate-500">
-                  Pantau realisasi pengeluaran terhadap target anggaran tiap kategori
+                <p
+                  className={`text-xs mt-0.5 ${
+                    darkMode ? "text-zinc-400" : "text-slate-500"
+                  }`}
+                >
+                  Indikator kuning muncul saat penggunaan mencapai 80% dan
+                  merah jika melampaui 100%.
                 </p>
               </div>
             </div>
@@ -939,14 +1176,14 @@ export default function Home() {
               <div
                 className={`p-4 rounded-xl border border-dashed text-xs ${
                   darkMode
-                    ? "bg-slate-950 border-slate-800 text-slate-400"
-                    : "bg-slate-50 border-slate-200 text-slate-500"
+                    ? "bg-zinc-950/60 border-zinc-800/80 text-zinc-400"
+                    : "bg-slate-50 border-slate-200/80 text-slate-500"
                 }`}
               >
-                Belum ada target budget kategori. Pilih tipe{" "}
+                Belum ada target anggaran per kategori. Pilih tipe{" "}
                 <span className="font-semibold">Pengeluaran</span> dan isi kolom{" "}
                 <span className="font-semibold">Target Budget</span> opsional saat
-                menambahkan transaksi.
+                mencatat transaksi.
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -972,23 +1209,21 @@ export default function Home() {
                   return (
                     <div
                       key={item.category}
-                      className={`p-4 rounded-xl border space-y-2 ${
-                        darkMode
-                          ? "bg-slate-950 border-slate-800"
-                          : "bg-slate-50 border-slate-200"
-                      }`}
+                      className={`p-4 rounded-xl border space-y-2.5 ${subSurface}`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-bold text-sm">{item.category}</span>
+                        <span className="font-semibold text-sm">
+                          {item.category}
+                        </span>
                         <span
-                          className={`text-[11px] font-semibold px-2 py-0.5 rounded-lg border ${badgeStyle}`}
+                          className={`text-[11px] font-medium px-2 py-0.5 rounded-md border tabular-nums ${badgeStyle}`}
                         >
-                          {statusLabel} ({item.percentage.toFixed(0)}%)
+                          {statusLabel} · {item.percentage.toFixed(0)}%
                         </span>
                       </div>
                       <div
-                        className={`w-full h-2.5 rounded-full overflow-hidden ${
-                          darkMode ? "bg-slate-800" : "bg-slate-200"
+                        className={`w-full h-2 rounded-full overflow-hidden ${
+                          darkMode ? "bg-zinc-800" : "bg-slate-200"
                         }`}
                       >
                         <div
@@ -996,7 +1231,11 @@ export default function Home() {
                           style={{ width: `${Math.min(item.percentage, 100)}%` }}
                         />
                       </div>
-                      <div className="flex justify-between text-xs text-slate-500">
+                      <div
+                        className={`flex justify-between text-xs tabular-nums ${
+                          darkMode ? "text-zinc-400" : "text-slate-500"
+                        }`}
+                      >
                         <span>
                           Terpakai: Rp {item.spent.toLocaleString("id-ID")}
                         </span>
@@ -1011,36 +1250,36 @@ export default function Home() {
             )}
           </section>
 
-          {/* Form & History */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div
-              className={`p-6 rounded-2xl border h-fit ${
-                darkMode
-                  ? "bg-slate-900 border-slate-800"
-                  : "bg-white border-slate-200 shadow-sm"
-              }`}
-            >
-              <h2 className="text-base font-bold mb-4">✍️ Input Transaksi</h2>
+          {/* Form & History Bento Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className={`p-6 rounded-2xl border h-fit ${cardSurface}`}>
+              <h2 className="text-base font-semibold tracking-tight mb-1">
+                Catat Transaksi
+              </h2>
+              <p
+                className={`text-xs mb-5 ${
+                  darkMode ? "text-zinc-400" : "text-slate-500"
+                }`}
+              >
+                Tambahkan arus kas masuk atau keluar baru.
+              </p>
+
               <form onSubmit={addTransaction} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs font-medium mb-1.5">
                     Keterangan
                   </label>
                   <input
                     type="text"
-                    placeholder="Contoh: Gaji, Makan"
+                    placeholder="Contoh: Gaji Bulanan, Makan Siang"
                     value={description}
                     onChange={(e) => setDescription(e.target.value)}
-                    className={`w-full p-2.5 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-                      darkMode
-                        ? "bg-slate-950 border-slate-800 text-white"
-                        : "bg-slate-50 border-slate-200 text-black"
-                    }`}
+                    className={inputClass}
                     required
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-slate-500 mb-1">
+                  <label className="block text-xs font-medium mb-1.5">
                     Nominal (Rp)
                   </label>
                   <input
@@ -1050,17 +1289,13 @@ export default function Home() {
                     placeholder="0"
                     value={amount}
                     onChange={(e) => setAmount(e.target.value)}
-                    className={`w-full p-2.5 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-                      darkMode
-                        ? "bg-slate-950 border-slate-800 text-white"
-                        : "bg-slate-50 border-slate-200 text-black"
-                    }`}
+                    className={inputClass}
                     required
                   />
                 </div>
-                <div className="grid grid-cols-2 gap-2">
+                <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-semibold text-slate-500 mb-1">
+                    <label className="block text-xs font-medium mb-1.5">
                       Tipe
                     </label>
                     <select
@@ -1068,28 +1303,20 @@ export default function Home() {
                       onChange={(e) =>
                         setType(e.target.value as "income" | "expense")
                       }
-                      className={`w-full p-2.5 rounded-xl border text-sm outline-none ${
-                        darkMode
-                          ? "bg-slate-950 border-slate-800 text-white"
-                          : "bg-slate-50 border-slate-200 text-black"
-                      }`}
+                      className={inputClass}
                     >
                       <option value="income">Pemasukan</option>
                       <option value="expense">Pengeluaran</option>
                     </select>
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-slate-500 mb-1">
+                    <label className="block text-xs font-medium mb-1.5">
                       Kategori
                     </label>
                     <select
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      className={`w-full p-2.5 rounded-xl border text-sm outline-none ${
-                        darkMode
-                          ? "bg-slate-950 border-slate-800 text-white"
-                          : "bg-slate-50 border-slate-200 text-black"
-                      }`}
+                      className={inputClass}
                     >
                       <option value="Umum">Umum</option>
                       <option value="Gaji">Gaji</option>
@@ -1102,7 +1329,7 @@ export default function Home() {
 
                 {type === "expense" && (
                   <div>
-                    <label className="block text-xs font-semibold text-slate-500 mb-1">
+                    <label className="block text-xs font-medium mb-1.5">
                       Target Budget Kategori (Rp, opsional)
                     </label>
                     <input
@@ -1112,11 +1339,7 @@ export default function Home() {
                       placeholder="Contoh: 1500000"
                       value={budgetLimit}
                       onChange={(e) => setBudgetLimit(e.target.value)}
-                      className={`w-full p-2.5 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-indigo-500 ${
-                        darkMode
-                          ? "bg-slate-950 border-slate-800 text-white"
-                          : "bg-slate-50 border-slate-200 text-black"
-                      }`}
+                      className={inputClass}
                     />
                   </div>
                 )}
@@ -1124,7 +1347,7 @@ export default function Home() {
                 <button
                   type="submit"
                   disabled={txSubmitting}
-                  className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-bold p-2.5 rounded-xl transition text-sm shadow-md"
+                  className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-medium py-2.5 rounded-xl transition text-sm shadow-xs"
                 >
                   {txSubmitting ? "Menyimpan..." : "Simpan Transaksi"}
                 </button>
@@ -1132,89 +1355,111 @@ export default function Home() {
             </div>
 
             <div
-              className={`p-6 rounded-2xl border flex flex-col justify-between lg:col-span-2 ${
-                darkMode
-                  ? "bg-slate-900 border-slate-800"
-                  : "bg-white border-slate-200 shadow-sm"
-              }`}
+              className={`p-6 rounded-2xl border flex flex-col lg:col-span-2 ${cardSurface}`}
             >
-              <div>
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <h2 className="text-base font-bold">📊 Riwayat Transaksi</h2>
-                  {txLoading && (
-                    <span className="text-xs text-slate-500">Memuat data...</span>
-                  )}
-                </div>
-                {transactions.length === 0 ? (
-                  <div
-                    className={`text-center py-16 rounded-xl border border-dashed text-sm ${
-                      darkMode
-                        ? "bg-slate-950 border-slate-800 text-slate-500"
-                        : "bg-slate-50 border-slate-200 text-slate-400"
+              <div className="flex items-center justify-between gap-2 mb-4">
+                <div>
+                  <h2 className="text-base font-semibold tracking-tight">
+                    Riwayat Transaksi
+                  </h2>
+                  <p
+                    className={`text-xs mt-0.5 ${
+                      darkMode ? "text-zinc-400" : "text-slate-500"
                     }`}
                   >
-                    {txLoading
-                      ? "Mengambil transaksi dari database..."
-                      : "Belum ada transaksi tercatat."}
-                  </div>
-                ) : (
-                  <div className="space-y-3 max-h-[350px] overflow-y-auto pr-1">
-                    {transactions.map((tx) => (
-                      <div
-                        key={tx.id}
-                        className={`flex justify-between items-center p-3.5 rounded-xl border ${
-                          darkMode
-                            ? "bg-slate-950 border-slate-800"
-                            : "bg-slate-50 border-slate-200"
-                        }`}
-                      >
-                        <div>
-                          <p className="font-bold text-sm">{tx.title}</p>
-                          <div className="flex flex-wrap gap-2 mt-0.5">
-                            <span
-                              className={`text-[10px] px-2 py-0.5 rounded font-semibold ${
-                                darkMode
-                                  ? "bg-slate-900 text-indigo-400"
-                                  : "bg-indigo-100 text-indigo-700"
-                              }`}
-                            >
-                              {tx.category}
-                            </span>
-                            <span className="text-xs text-slate-500">
-                              {tx.date}
-                            </span>
-                            {typeof tx.budgetLimit === "number" &&
-                              tx.budgetLimit > 0 && (
-                                <span className="text-[10px] px-2 py-0.5 rounded bg-amber-500/10 text-amber-500 font-semibold">
-                                  Budget: Rp{" "}
-                                  {tx.budgetLimit.toLocaleString("id-ID")}
-                                </span>
-                              )}
-                          </div>
-                        </div>
-                        <div className="flex items-center gap-3">
-                          <p
-                            className={`font-bold text-sm ${
-                              tx.type === "income"
-                                ? "text-emerald-500"
-                                : "text-rose-500"
-                            }`}
-                          >
-                            {tx.type === "income" ? "+" : "-"} Rp{" "}
-                            {tx.amount.toLocaleString("id-ID")}
-                          </p>
-                          <button
-                            onClick={() => void deleteTransaction(tx.id)}
-                            className="bg-rose-500/10 text-rose-500 px-2.5 py-1 rounded-lg text-xs font-semibold hover:bg-rose-500 hover:text-white transition"
-                          >
-                            Hapus
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
+                    {transactions.length} entri tercatat pada akun Anda
+                  </p>
+                </div>
+                {txLoading && (
+                  <span className="text-xs text-slate-500">Memuat data...</span>
                 )}
               </div>
+
+              {transactions.length === 0 ? (
+                <div
+                  className={`flex-1 flex items-center justify-center text-center py-16 rounded-xl border border-dashed text-sm ${
+                    darkMode
+                      ? "bg-zinc-950/60 border-zinc-800/80 text-zinc-500"
+                      : "bg-slate-50 border-slate-200/80 text-slate-400"
+                  }`}
+                >
+                  {txLoading
+                    ? "Mengambil transaksi dari database..."
+                    : "Belum ada transaksi tercatat."}
+                </div>
+              ) : (
+                <div
+                  className={`divide-y max-h-[420px] overflow-y-auto pr-1 ${
+                    darkMode ? "divide-zinc-800/60" : "divide-slate-200/70"
+                  }`}
+                >
+                  {transactions.map((tx) => (
+                    <div
+                      key={tx.id}
+                      className={`flex flex-wrap sm:flex-nowrap justify-between items-center gap-3 py-3.5 px-3 rounded-xl transition ${
+                        darkMode
+                          ? "hover:bg-zinc-950/80"
+                          : "hover:bg-slate-50"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <p className="font-medium text-sm truncate">
+                          {tx.title}
+                        </p>
+                        <div className="flex flex-wrap items-center gap-2 mt-1">
+                          <span
+                            className={`text-[11px] px-2 py-0.5 rounded-md font-medium ${
+                              darkMode
+                                ? "bg-zinc-800 text-indigo-400"
+                                : "bg-indigo-50 text-indigo-700"
+                            }`}
+                          >
+                            {tx.category}
+                          </span>
+                          <span
+                            className={`text-xs tabular-nums ${
+                              darkMode ? "text-zinc-400" : "text-slate-500"
+                            }`}
+                          >
+                            {tx.date}
+                          </span>
+                          {typeof tx.budgetLimit === "number" &&
+                            tx.budgetLimit > 0 && (
+                              <span className="text-[11px] px-2 py-0.5 rounded-md bg-amber-500/10 text-amber-500 font-medium tabular-nums">
+                                Budget: Rp{" "}
+                                {tx.budgetLimit.toLocaleString("id-ID")}
+                              </span>
+                            )}
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 ml-auto">
+                        <p
+                          className={`font-semibold text-sm tabular-nums whitespace-nowrap ${
+                            tx.type === "income"
+                              ? "text-emerald-500"
+                              : "text-rose-500"
+                          }`}
+                        >
+                          {tx.type === "income" ? "+" : "-"} Rp{" "}
+                          {tx.amount.toLocaleString("id-ID")}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => void deleteTransaction(tx.id)}
+                          className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition ${
+                            darkMode
+                              ? "border-rose-500/20 bg-rose-500/10 text-rose-400 hover:bg-rose-500 hover:text-white"
+                              : "border-rose-200 bg-rose-50 text-rose-600 hover:bg-rose-500 hover:text-white"
+                          }`}
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </main>
@@ -1222,11 +1467,15 @@ export default function Home() {
 
       {/* FOOTER */}
       <footer
-        className={`border-t py-6 text-center text-xs text-slate-500 transition-colors duration-300 ${
-          darkMode ? "border-slate-900 bg-slate-950" : "border-slate-200 bg-white"
+        className={`border-t py-6 px-6 text-center text-xs transition-colors duration-300 ${
+          darkMode
+            ? "border-zinc-800/80 bg-zinc-950 text-zinc-500"
+            : "border-slate-200/80 bg-white text-slate-500"
         }`}
       >
-        © 2026 FinanceLite • Proyek UTS POPL. Containerized with Docker.
+        FinanceLite — Dikembangkan oleh Muhammad Raseuki &amp; M Abid
+        Rahmatillah Z • Kelompok 17 Praktik POPL B, Universitas Syiah Kuala
+        (2026)
       </footer>
     </div>
   );
